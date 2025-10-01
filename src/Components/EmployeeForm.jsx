@@ -10,6 +10,7 @@ import FormUpload from "../Utils/Upload";
 import FormRadio from "../Utils/Radio";
 import FormButton from "../Utils/Button";
 import useEmployeeStore from "../Store/useEmployeeStore";
+import { useNavigate } from "react-router-dom";
 
 
 
@@ -19,6 +20,8 @@ const EmployeeForm = () => {
   const addEmployee = useEmployeeStore((state)=> state.addEmployee);
 
   const [form] = Form.useForm();
+
+  const navigate = useNavigate();
 
   useEffect(()=>{
     console.log("sgafda", employeeData)
@@ -36,6 +39,7 @@ const EmployeeForm = () => {
       toast.error("Failed to submit!");
       console.error("Error submit form", err);
     }
+    navigate('/employeeTable')
   };
   return (
     <div
