@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Form, Row, Col } from "antd"; // make sure Row and Col are imported like this
+import React, { useEffect } from "react";
+import { Form, Row, Col } from "antd"; 
 import toast, { Toaster } from "react-hot-toast";
 import FormInput from "../Utils/Input";
 import FormSelect from "../Utils/Select";
@@ -9,16 +9,28 @@ import FormCheckbox from "../Utils/CheckBox";
 import FormUpload from "../Utils/Upload";
 import FormRadio from "../Utils/Radio";
 import FormButton from "../Utils/Button";
+import useEmployeeStore from "../Store/useEmployeeStore";
+
+
 
 const EmployeeForm = () => {
-  const [employee, setEmployee] = useState([]);
+  // const {addEmployee, employeeData} = useEmployeeStore();
+  const employeeData = useEmployeeStore((state) => state.employeeData);
+  const addEmployee = useEmployeeStore((state)=> state.addEmployee);
+
   const [form] = Form.useForm();
+
+  useEffect(()=>{
+    console.log("sgafda", employeeData)
+  },[employeeData])
 
   const onFinish = (values) => {
     try {
-      setEmployee(values);
+      // setEmployee(values);
+      addEmployee(values)
       toast.success("Form submitted successfully!");
-      console.log("Employee data:", values);
+      console.log("Added Employee data:", values);
+      console.log("Employee data on store:", employeeData);
       form.resetFields();
     } catch (err) {
       toast.error("Failed to submit!");
