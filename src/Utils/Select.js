@@ -10,6 +10,7 @@ const FormSelect = (prop) => {
         label={label}
         name={name}
         rules={[{ required: true, message: message}, { pattern: pattern, message: patternMsg }]}
+        hasFeedback
       >
         <Select placeholder={placeholder}>
           {departmentList.map((department, index) => (

@@ -20,6 +20,7 @@ const FormTextArea = (prop) => {
       <Form.Item
       label={label}
       name={name}
+      hasFeedback
       rules={[
         { required: true, message: message },
         pattern && { pattern: pattern, message: patternMsg },

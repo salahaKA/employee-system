@@ -35,7 +35,7 @@ const FormInput = (prop) => {
           { pattern: pattern, message: patternMsg },
         ]}
         tooltip={tooltip}
-        
+        hasFeedback
       >
         <Input
           type={type}
@@ -51,7 +51,6 @@ const FormInput = (prop) => {
           addonBefore={addonBefore}
           addonAfter={addonAfter}
           status={status}
-          hasFeedback
           allowClear
           onChange={onChange}
           value={value}
