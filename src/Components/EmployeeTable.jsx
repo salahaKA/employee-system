@@ -14,7 +14,7 @@ const EmployeeTable = () => {
   useEffect(() => {
     setLoading(true);
     const timer = setTimeout(() => setLoading(false), 1000);
-    return () => clearTimeout(timer);
+    // return () => clearTimeout(timer);
   }, [employeeData]);
 
   const columns = [
@@ -123,10 +123,9 @@ const EmployeeTable = () => {
       </h2>
 
       <Button
-        
         variant="solid"
         color="green"
-        icon={<PlusOutlined/>}
+        icon={<PlusOutlined />}
         style={{ marginBottom: 20 }}
         onClick={() => navigate("/employeeForm")}
       >
@@ -170,7 +169,10 @@ const EmployeeTable = () => {
             rowExpandable: (record) => !!record.address,
           }}
           onRow={(record) => ({
-            onClick: () => console.log("Row clicked:", record),
+            onClick: () => {
+              console.log("Row clicked:", record);
+              navigate(`/employeeView/${record.empId}`);
+            },
           })}
         />
       )}

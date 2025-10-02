@@ -15,6 +15,7 @@ const App = () => {
           <Route path="/employeeForm" element={<EmployeeForm />} />
           <Route path="/employeeTable" element={<EmployeeTable />} />
           <Route path="/employeeView" element={<EmployeeView />} />
+          <Route path="/employeeView/:id" element={<EmployeeView />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
       </BrowserRouter>
