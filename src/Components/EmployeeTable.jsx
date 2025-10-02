@@ -1,9 +1,21 @@
-import React from "react";
-import { Table, Avatar, Tag } from "antd";
+import React, { useEffect, useState } from "react";
+import { Table, Avatar, Tag, Skeleton, Button } from "antd";
 import useEmployeeStore from "../Store/useEmployeeStore";
+import { useNavigate } from "react-router-dom";
+import { PlusOutlined } from "@ant-design/icons";
 
 const EmployeeTable = () => {
   const employeeData = useEmployeeStore((state) => state.employeeData);
+
+  const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(true);
+    const timer = setTimeout(() => setLoading(false), 1000);
+    return () => clearTimeout(timer);
+  }, [employeeData]);
 
   const columns = [
     {
@@ -86,7 +98,7 @@ const EmployeeTable = () => {
         return <Avatar shape="square" size={50} src={src} />;
       },
     },
-    
+
     {
       title: "Terms Accepted",
       dataIndex: "terms",
@@ -106,44 +118,62 @@ const EmployeeTable = () => {
         boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
       }}
     >
-      <h2 style={{ textAlign: "center", marginBottom: 20 }}>Employee List</h2>
-      <Table
-        rowKey="empId"
-        dataSource={employeeData}
-        columns={columns}
-        pagination={{
-          pageSize: 5,
-          showSizeChanger: true,
-          showQuickJumper: true,
-        }}
-        bordered
-        size="middle"
-        sticky
-        showHeader
-        scroll={{ x: "max-content", y: 400 }}
-        rowSelection={{
-          type: "checkbox",
-          onChange: (selectedRowKeys, selectedRows) => {
-            console.log(
-              "Selected keys:",
-              selectedRowKeys,
-              "Rows:",
-              selectedRows
-            );
-          },
-        }}
-        expandable={{
-          expandedRowRender: (record) => (
-            <p style={{ margin: 0 }}>
-              <strong>Full Address:</strong> {record.address}
-            </p>
-          ),
-          rowExpandable: (record) => !!record.address,
-        }}
-        onRow={(record) => ({
-          onClick: () => console.log("Row clicked:", record),
-        })}
-      />
+      <h2 style={{ textAlign: "center", marginBottom: 20 }}>
+        Employee Table List
+      </h2>
+
+      <Button
+        
+        variant="solid"
+        color="green"
+        icon={<PlusOutlined/>}
+        style={{ marginBottom: 20 }}
+        onClick={() => navigate("/employeeForm")}
+      >
+        CREATE Employee
+      </Button>
+
+      {loading ? (
+        <Skeleton active paragraph={{ rows: 6 }} />
+      ) : (
+        <Table
+          rowKey="empId"
+          dataSource={employeeData}
+          columns={columns}
+          pagination={{
+            pageSize: 5,
+            showSizeChanger: true,
+            showQuickJumper: true,
+          }}
+          bordered
+          size="middle"
+          sticky
+          showHeader
+          scroll={{ x: "max-content", y: 400 }}
+          rowSelection={{
+            type: "checkbox",
+            onChange: (selectedRowKeys, selectedRows) => {
+              console.log(
+                "Selected keys:",
+                selectedRowKeys,
+                "Rows:",
+                selectedRows
+              );
+            },
+          }}
+          expandable={{
+            expandedRowRender: (record) => (
+              <p style={{ margin: 0 }}>
+                <strong>Full Address:</strong> {record.address}
+              </p>
+            ),
+            rowExpandable: (record) => !!record.address,
+          }}
+          onRow={(record) => ({
+            onClick: () => console.log("Row clicked:", record),
+          })}
+        />
+      )}
     </div>
   );
 };
