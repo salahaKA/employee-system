@@ -89,6 +89,11 @@ const ViewEmp = () => {
             <b>Address:</b> {employee.address}
           </Col>
         </Row>
+        <Row justify={"end"}>
+          <Col>
+          <Button  style={{ marginRight: 8 }}>EDIT</Button>
+          <Button>DELETE</Button></Col>
+        </Row>
       </Card>
     </div>
   );
